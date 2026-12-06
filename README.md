@@ -22,6 +22,8 @@ Additional submission rules:
 - `test` runs the delete-rule tests in `mysql/delete_rules.sql` and prints the PASS/FAIL table.
 - `status` prints the server version and the row count of each table.
 
+The package also contains six read-only analysis modules for the course problems P1 to P6 (`src/ie6700/analytics/`). Their design briefs are in `docs/problems/`. See [Analytics](#analytics).
+
 It needs Python 3.10 or later and a MySQL 8.x server. It does not need Docker, Bash or the `mysql` client; Docker is only used to start the local sandbox.
 
 ## Setup
@@ -94,6 +96,22 @@ python -m ie6700 --help        # the same program, started as a module
 Exit status: `0` success, `1` a database, SQL or verification failure, `2` a usage or configuration problem.
 
 The SQL files under `mysql/` are read only. The commands never change them.
+
+## Analytics
+
+Each of the six problems has one module that runs a parameterised SELECT against the loaded database and summarises the rows in Python. They need a loaded server (`DATABASE_URL` set) and are read-only:
+
+```bash
+python -m ie6700.analytics.p1_search_and_price              # P1 item search and price overview
+python -m ie6700.analytics.p2_seller_report                 # P2 seller performance report
+python -m ie6700.analytics.p3_request_funnel                # P3 purchase request conversion funnel
+python -m ie6700.analytics.p4_pickup_and_cross_campus       # P4 pickup points and cross-campus orders
+python -m ie6700.analytics.p5_messaging_activity            # P5 conversation and message activity
+python -m ie6700.analytics.p6_trust_and_safety              # P6 trust analysis of reviews and reports
+python -m ie6700.analytics.p1_search_and_price --help       # filters and options for each module
+```
+
+The briefs in `docs/problems/` list the design goals and the expected results. `tests/integration/test_analytics.py` checks P1 and P4 against the seeded sandbox.
 
 ## Prompts
 
